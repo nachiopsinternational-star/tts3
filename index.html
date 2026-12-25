@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FST Text-to-IPA Engine (Module 2A)</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<header class="site-header">
+<div class="nav container">
+<a class="brand" href="index.html"><span class="brand-mark">F</span> FST Engine</a>
+<ul class="nav-links" id="nav-links">
+<li><a href="#overview">Overview</a></li>
+<li><a href="#specs">Specs</a></li>
+</ul>
+<div class="nav-actions">
+<span class="badge">C++20 Zero-Allocation</span>
+</div>
+</div>
+</header>
+<main class="container section">
+<section class="hero">
+<div class="hero-copy">
+<h1>Pure-Algorithmic FST Text-to-IPA Frontend</h1>
+<p class="lead">Zero-neural-network Finite-State Transducer (FST) engine for offline TTS pipelines with <5µs execution latency and <40KB language packs.</p>
+</div>
+</section>
+<section id="overview" class="section">
+<h2>Engine Architecture</h2>
+<div class="grid grid-2">
+<div class="card"><div class="card-body"><h3>1. Offline FST Compiler</h3><p>Python script (`scripts/build_fst.py`) bootstrapping phonology via espeak-ng and packing CSR/Double-Array tables into `data/fst/<lang>.bin`.</p></div></div>
+<div class="card"><div class="card-body"><h3>2. C++20 Runtime Executor</h3><p>Lock-free, zero-heap-allocation traversal engine (`src/engine/fst_frontend.hpp`) with mid-sentence code-switching and pre-tokenization.</p></div></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><p>&copy; 2026 FST TTS Engine. Headless Backend Library.</p></div>
+</div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
